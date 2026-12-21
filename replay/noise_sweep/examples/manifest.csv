@@ -1,0 +1,4 @@
+file,seed,snr_db,clip,label,center_hz,tone_hz,sample_rate_hz
+class_0.wav,0,0,6,0,170,183.506,16000
+class_1.wav,0,0,1,1,380,393.428,16000
+class_2.wav,0,0,0,2,655,674.107,16000

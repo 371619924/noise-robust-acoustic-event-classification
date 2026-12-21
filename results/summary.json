@@ -1,0 +1,17 @@
+{
+  "environment": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "threadpoolctl": "3.6.0",
+    "threads": 1
+  },
+  "experiments": {
+    "acoustic_features": {
+      "seed": 20261319,
+      "cases": 230,
+      "base": 0.20089044792228816,
+      "value": 0.9822236408631642
+    }
+  }
+}

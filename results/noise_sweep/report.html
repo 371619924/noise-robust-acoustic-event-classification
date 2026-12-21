@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acoustic Event Features Benchmark</title>
+<style>
+body { margin: 2.5rem auto; padding: 0 1.25rem; max-width: 850px;
+  color: #243645; background: #fafaf8; font: 16px/1.6 system-ui, sans-serif; }
+h1, h2 { line-height: 1.2; }
+h1 { margin-bottom: .5rem; }
+h2 { margin-top: 2rem; font-size: 1.2rem; }
+small, figcaption { color: #536777; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .55rem; border-bottom: 1px solid #dae2e7; text-align: right; }
+th:first-child { text-align: left; }
+thead { background: #edf2f3; }
+figure { margin: 1rem 0; }
+img { width: 100%; height: auto; }
+audio { display: block; margin: .3rem 0 .7rem; max-width: 100%; }
+a { color: #116554; }
+</style>
+</head>
+<body>
+<h1>Acoustic Event Features Benchmark</h1>
+<p>Held-out classification of three synthetic tone categories under additive Gaussian noise.</p>
+<p><strong>Reference run</strong> &middot; 0.2009 &rarr; 0.9822 macro-F1, RMS to log band energy, on 230 clips.</p>
+<h2>Noise sweep</h2>
+<p>5 independently seeded splits and 6 test SNR levels.
+Each split uses 240 held-out clips per level.
+Each table cell shows mean macro-F1 and sample standard deviation when more than one seed is available.</p>
+<table>
+<thead><tr><th scope="col">Test SNR (dB)</th><th scope="col">RMS amplitude</th>
+<th scope="col">Log band energy</th><th scope="col">Relative band energy</th></tr></thead>
+<tbody><tr><th scope='row'>-15</th><td>0.1667 &plusmn; 0.0000</td><td>0.5021 &plusmn; 0.0252</td><td>0.5005 &plusmn; 0.0390</td></tr>
+<tr><th scope='row'>-10</th><td>0.1682 &plusmn; 0.0041</td><td>0.7578 &plusmn; 0.0170</td><td>0.7563 &plusmn; 0.0249</td></tr>
+<tr><th scope='row'>-5</th><td>0.2782 &plusmn; 0.0227</td><td>0.9900 &plusmn; 0.0048</td><td>0.9925 &plusmn; 0.0035</td></tr>
+<tr><th scope='row'>0</th><td>0.2466 &plusmn; 0.0257</td><td>1.0000 &plusmn; 0.0000</td><td>1.0000 &plusmn; 0.0000</td></tr>
+<tr><th scope='row'>5</th><td>0.1667 &plusmn; 0.0000</td><td>1.0000 &plusmn; 0.0000</td><td>1.0000 &plusmn; 0.0000</td></tr>
+<tr><th scope='row'>10</th><td>0.1667 &plusmn; 0.0000</td><td>1.0000 &plusmn; 0.0000</td><td>1.0000 &plusmn; 0.0000</td></tr></tbody>
+</table>
+<figure><img src="noise_sweep.png" alt="Macro-F1 by test SNR for all three feature representations">
+<figcaption>Shading represents one standard deviation across seeds, bounded by the metric range.</figcaption></figure>
+<h2>Per-class errors</h2>
+<figure><img src="confusion_matrices.png" alt="True-class by predicted-class count matrices for all three models">
+<figcaption>Counts are pooled across seeds at -10 dB.</figcaption></figure>
+<h2>Listen to three held-out clips</h2>
+<p>One clip per class from seed 0 at 0 dB.</p>
+<ul><li>Class 0 &middot; 183.5 Hz <audio controls preload="none" src="examples/class_0.wav"></audio></li>
+<li>Class 1 &middot; 393.4 Hz <audio controls preload="none" src="examples/class_1.wav"></audio></li>
+<li>Class 2 &middot; 674.1 Hz <audio controls preload="none" src="examples/class_2.wav"></audio></li></ul>
+<h2>Data files</h2>
+<p><a href="summary.json">Summary</a> &middot; <a href="metrics.csv">Per-seed metrics</a> &middot;
+<a href="predictions.csv">Per-clip predictions</a> &middot; <a href="examples/manifest.csv">Audio manifest</a></p>
+<p><small>Classes are defined by tone frequency. These data support comparisons on the synthetic generator.</small></p>
+</body>
+</html>

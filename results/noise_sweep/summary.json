@@ -1,0 +1,259 @@
+{
+  "configuration": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "training_snr_db": [
+      -10,
+      -5,
+      0,
+      5,
+      10
+    ],
+    "test_snr_db": [
+      -15,
+      -10,
+      -5,
+      0,
+      5,
+      10
+    ],
+    "training_clips_per_seed": 600,
+    "test_clips_per_seed": 240,
+    "sample_rate_hz": 2048,
+    "samples_per_clip": 256,
+    "class_centers_hz": [
+      170,
+      380,
+      655
+    ],
+    "frequency_bands_hz": [
+      [
+        80,
+        270
+      ],
+      [
+        270,
+        510
+      ],
+      [
+        510,
+        840
+      ]
+    ],
+    "confusion_snr_db": -10,
+    "audio_example_seed": 0,
+    "audio_example_snr_db": 0
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "threadpoolctl": "3.6.0",
+    "threads": 1,
+    "matplotlib": "3.10.8"
+  },
+  "aggregate": [
+    {
+      "snr_db": -15,
+      "model": "rms",
+      "runs": 5,
+      "accuracy_mean": 0.3333333333333333,
+      "macro_f1_mean": 0.16666666666666666,
+      "macro_f1_sd": 0.0
+    },
+    {
+      "snr_db": -15,
+      "model": "log_band_energy",
+      "runs": 5,
+      "accuracy_mean": 0.5041666666666667,
+      "macro_f1_mean": 0.5020902629990697,
+      "macro_f1_sd": 0.025234268206613786
+    },
+    {
+      "snr_db": -15,
+      "model": "relative_band_energy",
+      "runs": 5,
+      "accuracy_mean": 0.5025,
+      "macro_f1_mean": 0.5004515697392247,
+      "macro_f1_sd": 0.03899854653867723
+    },
+    {
+      "snr_db": -10,
+      "model": "rms",
+      "runs": 5,
+      "accuracy_mean": 0.3333333333333333,
+      "macro_f1_mean": 0.1682082639937046,
+      "macro_f1_sd": 0.004106722600118537
+    },
+    {
+      "snr_db": -10,
+      "model": "log_band_energy",
+      "runs": 5,
+      "accuracy_mean": 0.7583333333333333,
+      "macro_f1_mean": 0.7577573910571628,
+      "macro_f1_sd": 0.016999718251738835
+    },
+    {
+      "snr_db": -10,
+      "model": "relative_band_energy",
+      "runs": 5,
+      "accuracy_mean": 0.7566666666666667,
+      "macro_f1_mean": 0.7563383557400744,
+      "macro_f1_sd": 0.024863824444321822
+    },
+    {
+      "snr_db": -5,
+      "model": "rms",
+      "runs": 5,
+      "accuracy_mean": 0.3425,
+      "macro_f1_mean": 0.2782039484084807,
+      "macro_f1_sd": 0.022733553248117353
+    },
+    {
+      "snr_db": -5,
+      "model": "log_band_energy",
+      "runs": 5,
+      "accuracy_mean": 0.99,
+      "macro_f1_mean": 0.9899722093280225,
+      "macro_f1_sd": 0.004787406499615421
+    },
+    {
+      "snr_db": -5,
+      "model": "relative_band_energy",
+      "runs": 5,
+      "accuracy_mean": 0.9925,
+      "macro_f1_mean": 0.9924943682390703,
+      "macro_f1_sd": 0.0034879787051608265
+    },
+    {
+      "snr_db": 0,
+      "model": "rms",
+      "runs": 5,
+      "accuracy_mean": 0.3383333333333333,
+      "macro_f1_mean": 0.24655129255485042,
+      "macro_f1_sd": 0.025691467556124514
+    },
+    {
+      "snr_db": 0,
+      "model": "log_band_energy",
+      "runs": 5,
+      "accuracy_mean": 1.0,
+      "macro_f1_mean": 1.0,
+      "macro_f1_sd": 0.0
+    },
+    {
+      "snr_db": 0,
+      "model": "relative_band_energy",
+      "runs": 5,
+      "accuracy_mean": 1.0,
+      "macro_f1_mean": 1.0,
+      "macro_f1_sd": 0.0
+    },
+    {
+      "snr_db": 5,
+      "model": "rms",
+      "runs": 5,
+      "accuracy_mean": 0.3333333333333333,
+      "macro_f1_mean": 0.16666666666666666,
+      "macro_f1_sd": 0.0
+    },
+    {
+      "snr_db": 5,
+      "model": "log_band_energy",
+      "runs": 5,
+      "accuracy_mean": 1.0,
+      "macro_f1_mean": 1.0,
+      "macro_f1_sd": 0.0
+    },
+    {
+      "snr_db": 5,
+      "model": "relative_band_energy",
+      "runs": 5,
+      "accuracy_mean": 1.0,
+      "macro_f1_mean": 1.0,
+      "macro_f1_sd": 0.0
+    },
+    {
+      "snr_db": 10,
+      "model": "rms",
+      "runs": 5,
+      "accuracy_mean": 0.3333333333333333,
+      "macro_f1_mean": 0.16666666666666666,
+      "macro_f1_sd": 0.0
+    },
+    {
+      "snr_db": 10,
+      "model": "log_band_energy",
+      "runs": 5,
+      "accuracy_mean": 1.0,
+      "macro_f1_mean": 1.0,
+      "macro_f1_sd": 0.0
+    },
+    {
+      "snr_db": 10,
+      "model": "relative_band_energy",
+      "runs": 5,
+      "accuracy_mean": 1.0,
+      "macro_f1_mean": 1.0,
+      "macro_f1_sd": 0.0
+    }
+  ],
+  "confusion_matrices": {
+    "rms": [
+      [
+        240,
+        80,
+        80
+      ],
+      [
+        239,
+        80,
+        81
+      ],
+      [
+        240,
+        80,
+        80
+      ]
+    ],
+    "log_band_energy": [
+      [
+        320,
+        38,
+        42
+      ],
+      [
+        55,
+        293,
+        52
+      ],
+      [
+        56,
+        47,
+        297
+      ]
+    ],
+    "relative_band_energy": [
+      [
+        297,
+        45,
+        58
+      ],
+      [
+        45,
+        294,
+        61
+      ],
+      [
+        44,
+        39,
+        317
+      ]
+    ]
+  }
+}
